@@ -33,6 +33,7 @@ app.use(cors({
 // ── Core Middleware ───────────────────────────────────────────────────────────
 app.use(express.json({ limit: '10kb' }))
 app.use(express.urlencoded({ extended: true }))
+app.use("/uploads", express.static("uploads"));
 app.use(cookieParser())
 
 // Trust proxy (for accurate IP in rate limiter behind reverse proxy)

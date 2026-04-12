@@ -1,0 +1,8 @@
+flask
+python-doctr
+torch
+torchvision
+pillow
+opencv-python
+numpy
+scipy

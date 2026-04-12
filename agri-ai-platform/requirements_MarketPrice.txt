@@ -1,0 +1,23 @@
+# Deep Learning (Disease Detection)
+tensorflow==2.13.0
+keras==2.13.1
+
+# Machine Learning (Price Prediction)
+scikit-learn
+joblib
+pandas
+numpy
+
+# Image Processing
+opencv-python
+pillow
+
+# FastAPI Backend
+fastapi
+uvicorn
+python-multipart
+pydantic
+
+# Visualization / Debugging
+matplotlib
+seaborn

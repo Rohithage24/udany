@@ -1,0 +1,50 @@
+{
+  "stripe_rust_wheat": {
+    "crop": "Wheat",
+    "disease": "Stripe Rust",
+    "treatment": "Apply propiconazole or tebuconazole fungicide",
+    "precautions": "Use rust resistant wheat varieties and avoid late sowing"
+  },
+
+  "septoria_wheat": {
+    "crop": "Wheat",
+    "disease": "Septoria Leaf Blotch",
+    "treatment": "Apply azoxystrobin or chlorothalonil fungicide",
+    "precautions": "Avoid dense planting and ensure proper air circulation"
+  },
+
+  "Bacterial Blight_Sugarcane": {
+    "crop": "Sugarcane",
+    "disease": "Bacterial Blight",
+    "treatment": "Spray copper oxychloride fungicide",
+    "precautions": "Use disease-free planting material"
+  },
+
+  "Sugarcane_Red Dot": {
+    "crop": "Sugarcane",
+    "disease": "Red Rot",
+    "treatment": "Remove infected plants and treat soil with fungicide",
+    "precautions": "Use resistant sugarcane varieties"
+  },
+
+  "canker_Orange": {
+    "crop": "Orange",
+    "disease": "Citrus Canker",
+    "treatment": "Apply copper fungicide spray",
+    "precautions": "Prune infected branches and disinfect tools"
+  },
+
+  "blackspo_Orange": {
+    "crop": "Orange",
+    "disease": "Black Spot",
+    "treatment": "Use copper fungicide or neem oil spray",
+    "precautions": "Maintain proper plant spacing"
+  },
+
+  "diseased cotton leaf": {
+    "crop": "Cotton",
+    "disease": "Cotton Leaf Disease",
+    "treatment": "Apply neem oil or recommended pesticide",
+    "precautions": "Monitor pests regularly"
+  }
+}

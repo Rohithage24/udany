@@ -5,7 +5,16 @@ import  uploadImage  from "../controllers/soilReport.controller.js";
 const router = express.Router();
 
 // store file in memory
-const upload = multer({ storage: multer.memoryStorage() });
+const storage = multer.diskStorage({
+  destination: function (req, file, cb) {
+    cb(null, "uploads/");
+  },
+  filename: function (req, file, cb) {
+    cb(null, Date.now() + "-" + file.originalname);
+  }
+});
+
+const upload = multer({ storage: storage });
 
 router.post("/soil-Report", upload.single("report_image"), uploadImage);
 

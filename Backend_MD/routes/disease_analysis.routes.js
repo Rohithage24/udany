@@ -4,9 +4,16 @@ import multer from "multer";
 import uploadImage from "../controllers/disease_analysis.controller.js";
 
 const router = express.Router();
+const storage = multer.diskStorage({
+  destination: function (req, file, cb) {
+    cb(null, "uploads/");
+  },
+  filename: function (req, file, cb) {
+    cb(null, Date.now() + "-" + file.originalname);
+  }
+});
 
-// ✅ memoryStorage — buffer in req.file.buffer
-const upload = multer({ storage: multer.memoryStorage() });
+const upload = multer({ storage: storage });
 
 router.post("/disease-Report", upload.single("file"), uploadImage);
 

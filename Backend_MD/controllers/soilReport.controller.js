@@ -1,5 +1,6 @@
 import axios from "axios";
 import FormData from "form-data";
+import fs from 'fs'
 import dotenv from "dotenv";
 import cloudinary from "../middlewares/cloudinary.js";
 import Prediction from "../models/predition.model.js";
@@ -47,6 +48,7 @@ const uploadImage = async (req, res) => {
 
     // STEP 2: Send image to OCR API
     const formData = new FormData();
+      formData.append("report_image", fs.createReadStream(req.file.path));
 
     formData.append("report_image", req.file.buffer, {
       filename: req.file.originalname,
@@ -62,6 +64,8 @@ const uploadImage = async (req, res) => {
     const soilData = fastApiRes.data.data;
 
     console.log("Soil OCR Data:", soilData);
+        // STEP 2: Save image path (local storage)
+    const imageUrl = `/uploads/${req.file.filename}`;
 
     // STEP 3: Format Soil Data
     const formattedSoilData = {
@@ -88,7 +92,7 @@ const uploadImage = async (req, res) => {
           crop,
           area,
         },
-        imageUrl: "img", // cloudinaryUrl ,
+        imageUrl: imageUrl, // cloudinaryUrl ,
         createdAt: new Date(),
       },
       {

@@ -1,5 +1,6 @@
 import axios from "axios";
 import FormData from "form-data";
+import fs from 'fs'
 import dotenv from "dotenv";
 import cloudinary from "../middlewares/cloudinary.js";
 import DiseaseAnalysis from "../models/disease_analysis.js";
@@ -34,8 +35,8 @@ const uploadToCloudinary = (buffer, folder, publicId) => {
 
 
 // Controller
-const uploadImage = async (req, res) => {
 
+const uploadImage = async (req, res) => {
   try {
 
     if (!req.file) {
@@ -44,7 +45,7 @@ const uploadImage = async (req, res) => {
       });
     }
 
-    // // STEP 1 : Upload image to Cloudinary
+     // // STEP 1 : Upload image to Cloudinary
     // const cloudinaryResult = await uploadToCloudinary(
     //   req.file.buffer,
     //   "disease_reports",
@@ -54,15 +55,10 @@ const uploadImage = async (req, res) => {
     // const cloudinaryUrl = cloudinaryResult.secure_url;
     // const cloudinaryPublicId = cloudinaryResult.public_id;
 
-
-
-    // STEP 2 : Send image to FastAPI
+    // STEP 1: Send image to FastAPI
     const formData = new FormData();
 
-    formData.append("file", req.file.buffer, {
-      filename: req.file.originalname,
-      contentType: req.file.mimetype
-    });
+    formData.append("file", fs.createReadStream(req.file.path));
 
     const fastApiResponse = await axios.post(
       process.env.FETCH_disease_DATA,
@@ -72,40 +68,31 @@ const uploadImage = async (req, res) => {
       }
     );
 
-
-
     const report = fastApiResponse.data;
 
+    console.log(report);
 
-console.log(report);
+    // STEP 2: Save image path (local storage)
+    const imageUrl = `/uploads/${req.file.filename}`;
 
-    // STEP 3 : Save report to MongoDB
-    // const newReport = new DiseaseAnalysis({
+    // STEP 3: Save report to MongoDB
+    const newReport = new DiseaseAnalysis({
+      imagePath: imageUrl,
+      cloudinaryPublicId:imageUrl,
+      crop: report.crop,
+      disease: report.disease,
+      confidence: report.confidence,
+      treatment: report.treatment,
+      precautions: report.precautions
+    });
 
-    //   imagePath: "IMG",//cloudinaryUrl,
-    //   cloudinaryPublicId: cloudinaryPublicId,
+    await newReport.save();
 
-    //   crop: report.crop,
-    //   disease: report.disease,
-    //   confidence: report.confidence,
-    //   treatment: report.treatment,
-    //   precautions: report.precautions
-
-    // });
-
-    // await newReport.save();
-
-
-
-    // STEP 4 : Send response
+    // STEP 4: Send response
     return res.status(200).json({
-
       message: "Image uploaded and analyzed successfully",
-
-      imageUrl: "img/",//cloudinaryUrl,
-
+      imageUrl: imageUrl,
       analysis: report
-
     });
 
   } catch (error) {
@@ -118,7 +105,6 @@ console.log(report);
     });
 
   }
-
 };
 
 export default uploadImage;
